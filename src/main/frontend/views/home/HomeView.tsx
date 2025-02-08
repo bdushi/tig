@@ -1,8 +1,8 @@
-import HomeDto from 'Frontend/generated/al/bruno/tig/model/HomeDto';
+import Home from 'Frontend/generated/al/bruno/tig/domain/Home';
 import {useEffect, useState} from 'react';
 import {HomeService} from "Frontend/generated/endpoints";
 export default function HomeView() {
-    const [home, setHome] = useState<HomeDto | null | undefined>();
+    const [home, setHome] = useState<Home | null | undefined>();
     useEffect(() => {
         HomeService
             .findHomeByVersion(1)
