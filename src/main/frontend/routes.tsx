@@ -1,6 +1,6 @@
 import MainLayout from 'Frontend/views/MainLayout.js';
 import { lazy } from 'react';
-import { createBrowserRouter, RouteObject } from 'react-router-dom';
+import { createBrowserRouter, RouteObject } from 'react-router';
 
 const HomeView = lazy(async () => import('Frontend/views/home/HomeView.js'));
 const AboutView = lazy(async () => import('Frontend/views/about/AboutView.js'));
