@@ -73,3 +73,25 @@ One visitor can send five messages in ten minutes. Behind a reverse proxy, make 
 ./gradlew bootJar
 java -jar build/libs/tig.jar
 ```
+
+Every pull request runs the tests, builds the container image and starts it. Changes on `main` are published as
+`ghcr.io/bdushi/tig`, tagged with the commit id and `latest`.
+
+## Deploy
+
+```sh
+docker run --publish 8080:8080 --env-file settings.env ghcr.io/bdushi/tig:latest
+```
+
+All settings are optional; without them the site shows the bundled content.
+
+| Variable                                       | Meaning                                                  |
+|------------------------------------------------|----------------------------------------------------------|
+| `CONTENTFUL_SPACE_ID`, `CONTENTFUL_DELIVERY_TOKEN` | Read the content from this Contentful space          |
+| `CONTENTFUL_ENVIRONMENT`                       | Contentful environment, `master` by default              |
+| `SPRING_MAIL_HOST`, `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD` | Mail server for the contact form     |
+| `SPRING_MAIL_PORT`                             | Port of the mail server, 587 by default                  |
+| `CONTACT_MAIL_FROM`                            | Sender address, if it differs from the mail account      |
+| `PORT`                                         | Port of the website, 8080 by default                     |
+
+`/actuator/health` answers `{"status":"UP"}` while the website is running.
