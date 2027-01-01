@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="104" fill="#0b4a94"/>
+  <!-- A TIG welding torch: back cap, handle, ceramic cup and tungsten electrode with its arc -->
+  <g transform="rotate(30 256 256) translate(20 -4)" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#f4c81c" fill="none">
+      <path d="M196 62V170" stroke-width="56"/>
+      <path d="M206 190 372 121" stroke-width="78"/>
+    </g>
+    <path d="M156 156H236V232H156Z" fill="#f4c81c" stroke="#f4c81c" stroke-width="24"/>
+    <path d="M152 268H240L226 342H166Z" fill="#fff" stroke="#fff" stroke-width="20"/>
+    <path d="M196 350V400" stroke="#fff" stroke-width="22"/>
+    <path d="m196 378 14 33 33-13-13 33 32 14-32 14 13 33-33-13-14 32-14-32-33 13 13-33-32-14 32-14-13-33 33 13z" fill="#fff" stroke="#fff" stroke-width="8"/>
+  </g>
+</svg>

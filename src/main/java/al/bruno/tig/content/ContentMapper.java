@@ -36,6 +36,7 @@ final class ContentMapper {
         return new SiteSettings(
                 entry.text("siteName"),
                 entry.text("description"),
+                entry.has("icon") ? entry.photo("icon") : null,
                 theme(entry.entry("theme")),
                 links(entry, "menu")
         );

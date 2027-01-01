@@ -10,6 +10,7 @@ import al.bruno.tig.content.Page;
 import al.bruno.tig.content.Photo;
 import al.bruno.tig.content.Project;
 import al.bruno.tig.content.Section;
+import al.bruno.tig.content.SiteSettings;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -110,6 +111,8 @@ class PageControllerTest {
         var project = new Project("x", evil, new Category(evil, new Color("#000000")), photo, List.of(photo));
         var step = new Section.Step(evil, evil);
         doReturn(List.of(project)).when(contentService).projects();
+        var settings = contentService.settings();
+        doReturn(new SiteSettings(evil, evil, null, settings.theme(), settings.menu())).when(contentService).settings();
         doReturn(List.of(new Page(evil, "/x", List.of(
                 new Section.Hero(evil, evil, photo, List.of()),
                 new Section.Welding(evil, List.of(step, step, step, step)),
@@ -190,6 +193,8 @@ class PageControllerTest {
                 .andExpect(header().string("Cache-Control", containsString("max-age=31536000")));
         mvc.perform(get("/theme-old.css")).andExpect(header().string("Cache-Control", "no-store"));
         mvc.perform(get(styles)).andExpect(status().isOk());
+        assertThat(html).contains("rel=\"icon\" type=\"image/png\" sizes=\"512x512\" href=\"/photos/icon.png\"");
+        mvc.perform(get("/photos/icon.png")).andExpect(status().isOk());
         mvc.perform(get("/sitemap.xml")).andExpect(content().string(containsString("<loc>http://localhost/punet/hidrocentralet-kukes</loc>")));
         mvc.perform(get("/robots.txt")).andExpect(content().string(containsString("Sitemap: http://localhost/sitemap.xml")));
         mvc.perform(get("/").header("Accept-Language", "en"))

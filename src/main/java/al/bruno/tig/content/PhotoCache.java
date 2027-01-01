@@ -42,7 +42,7 @@ final class PhotoCache {
     }
 
     private Path file(String url) {
-        return directory.resolve(Hash.of(url) + ".webp");
+        return directory.resolve(Hash.of(url) + (url.contains("fm=png") ? ".png" : ".webp"));
     }
 
     /** Downloads missing files, a few at a time. Those that fail are tried again next time. */
@@ -71,7 +71,7 @@ final class PhotoCache {
     void deleteUnused(Set<String> urls) throws IOException {
         var used = urls.stream().map(this::file).collect(Collectors.toSet());
         var now = Instant.now();
-        try (var files = Files.newDirectoryStream(directory, "*.webp")) {
+        try (var files = Files.newDirectoryStream(directory, "*.{webp,png}")) {
             for (var file : files) {
                 var lastUsed = Files.getLastModifiedTime(file).toInstant();
                 if (used.contains(file)) {

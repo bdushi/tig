@@ -37,7 +37,7 @@ The site is built entirely from these entries, no code changes needed:
 
 | Content type   | Used for                                                                          |
 |----------------|-----------------------------------------------------------------------------------|
-| `siteSettings` | Site name, search description, active theme and the menu (one entry)              |
+| `siteSettings` | Site name, icon, search description, active theme and the menu (one entry)        |
 | `theme`        | Colours, font and corner radius; keep several and pick one in `siteSettings`      |
 | `link`         | A menu item or button: a label and a page path, `https://`, `mailto:` or `tel:`   |
 | `page`         | A page: its path and an ordered list of sections                                  |
@@ -66,7 +66,7 @@ One visitor can send five messages in ten minutes. Behind a reverse proxy, make 
 | `web`                            | Chooses the page for an address and receives the contact form  |
 | `contact`                        | Checks and emails contact messages                             |
 | `resources/templates`            | The HTML, with one file per section type in `sections`         |
-| `resources/static/assets`        | Styles, font, icon and script; there is no frontend build      |
+| `resources/static/assets`        | Styles, font and script; there is no frontend build      |
 | `sites/saldime-tig`              | Content and photos for the import, shown without Contentful    |
 
 ## Tests and production build

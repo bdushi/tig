@@ -14,7 +14,10 @@
     <meta property="og:url" th:content="${meta.url}">
     <meta property="og:image" th:if="${meta.image != null}" th:content="${meta.image}">
   </th:block>
-  <link rel="icon" type="image/png" sizes="512x512" th:href="@{/assets/icon.png}">
+  <th:block th:if="${settings.icon != null}">
+    <link rel="icon" type="image/png" sizes="512x512" th:href="${settings.icon.url}">
+    <link rel="apple-touch-icon" th:href="${settings.icon.thumbnailUrl}">
+  </th:block>
   <link rel="stylesheet" th:href="@{${themeUrl}}">
   <link rel="stylesheet" th:href="@{/assets/styles.css}">
   <script defer th:src="@{/assets/site.js}"></script>
