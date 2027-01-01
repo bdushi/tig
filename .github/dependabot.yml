@@ -1,0 +1,10 @@
+# Opens pull requests for dependency updates; security fixes come as soon as they are available
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]

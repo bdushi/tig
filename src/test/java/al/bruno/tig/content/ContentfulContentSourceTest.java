@@ -1,8 +1,8 @@
 package al.bruno.tig.content;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -17,7 +17,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /** Runs the real Contentful SDK against a local stub of the Content Delivery API that serves content.json. */
 class ContentfulContentSourceTest {
-    private static final ObjectMapper JSON = new ObjectMapper();
+    private static final JsonMapper JSON = new JsonMapper();
     private static final String LOCALES = """
             [{"code":"en-US","name":"English","default":true,"fallbackCode":null,
               "sys":{"id":"l","type":"Locale","version":1}}]""";
@@ -28,7 +28,7 @@ class ContentfulContentSourceTest {
 
     @BeforeEach
     void startServer() throws IOException {
-        content = JSON.readTree(getClass().getResource("/content.json"));
+        content = JSON.readTree(getClass().getResourceAsStream("/content.json"));
         server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
         server.createContext("/", exchange -> {
             var path = exchange.getRequestURI().getPath();
@@ -91,7 +91,7 @@ class ContentfulContentSourceTest {
 
     private JsonNode entry(String id) {
         for (var entry : content.get("entries")) {
-            if (entry.at("/sys/id").asText().equals(id)) {
+            if (entry.at("/sys/id").asString().equals(id)) {
                 return entry;
             }
         }
@@ -108,10 +108,10 @@ class ContentfulContentSourceTest {
     private static JsonNode delivered(JsonNode resources) {
         var result = JSON.createArrayNode();
         for (var resource : resources) {
-            ObjectNode copy = resource.deepCopy();
+            var copy = (ObjectNode) resource.deepCopy();
             ((ObjectNode) copy.get("sys")).put("locale", "en-US");
             var fields = copy.putObject("fields");
-            resource.get("fields").fields().forEachRemaining(
+            resource.get("fields").properties().forEach(
                     field -> fields.set(field.getKey(), field.getValue().get("en-US")));
             result.add(copy);
         }

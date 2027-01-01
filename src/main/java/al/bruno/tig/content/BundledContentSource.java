@@ -1,7 +1,7 @@
 package al.bruno.tig.content;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -27,7 +27,7 @@ final class BundledContentSource {
 
     static SiteContent load() {
         try (var json = BundledContentSource.class.getResourceAsStream("/content.json")) {
-            var source = new BundledContentSource(new ObjectMapper().readTree(json));
+            var source = new BundledContentSource(new JsonMapper().readTree(json));
             return ContentMapper.map(source.entries.values().stream().map(source::entry).toList());
         } catch (IOException e) {
             throw new UncheckedIOException(e);
@@ -36,7 +36,7 @@ final class BundledContentSource {
 
     private Entry entry(JsonNode source) {
         var fields = new HashMap<String, Object>();
-        source.get("fields").fields().forEachRemaining(
+        source.get("fields").properties().forEach(
                 field -> fields.put(field.getKey(), value(field.getValue().get(LOCALE))));
         return new Entry(id(source), id(source.get("sys").get("contentType")), fields);
     }
@@ -46,13 +46,13 @@ final class BundledContentSource {
             return list(value);
         }
         if (value.isObject()) {
-            var isAsset = value.at("/sys/linkType").asText().equals("Asset");
+            var isAsset = value.at("/sys/linkType").asString().equals("Asset");
             return isAsset ? photo(assets.get(id(value))) : entry(entries.get(id(value)));
         }
         if (value.isBoolean()) {
             return value.booleanValue();
         }
-        return value.isNumber() ? value.numberValue() : value.textValue();
+        return value.isNumber() ? value.numberValue() : value.stringValue();
     }
 
     private List<Object> list(JsonNode values) {
@@ -62,11 +62,11 @@ final class BundledContentSource {
     /** The files are bundled in META-INF/resources, each with an 800px wide copy. */
     private static Photo photo(JsonNode asset) {
         var fields = asset.get("fields");
-        var url = fields.get("file").get(LOCALE).get("url").asText().substring(1);
-        return new Photo(url, url.replace(".jpg", "-800.jpg"), fields.get("title").get(LOCALE).asText());
+        var url = fields.get("file").get(LOCALE).get("url").asString().substring(1);
+        return new Photo(url, url.replace(".jpg", "-800.jpg"), fields.get("title").get(LOCALE).asString());
     }
 
     private static String id(JsonNode resource) {
-        return resource.get("sys").get("id").asText();
+        return resource.get("sys").get("id").asString();
     }
 }

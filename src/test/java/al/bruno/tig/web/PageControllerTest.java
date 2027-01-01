@@ -13,7 +13,7 @@ import al.bruno.tig.content.Section;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.mail.MailSendException;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -132,12 +132,12 @@ class PageControllerTest {
     @Test
     void showsErrorsAndKeepsTheText() throws Exception {
         mvc.perform(message("nobody").param("firstName", ""))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(content().string(containsString("Shkruani një email ose numër telefoni të saktë")))
                 .andExpect(content().string(containsString("value=\"nobody\"")))
                 .andExpect(content().string(containsString("Përshëndetje</textarea>")));
         mvc.perform(post("/kontakt"))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(content().string(containsString("Ju lutem plotësoni fushën")));
         mvc.perform(message("x".repeat(201))).andExpect(content().string(containsString("Më e shumta 200 karaktere")));
         verify(mailer, never()).send(any());

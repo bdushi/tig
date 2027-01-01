@@ -76,7 +76,7 @@ class PageController {
             errors.rejectValue("replyTo", "invalid", "Shkruani një email ose numër telefoni të saktë");
         }
         if (errors.hasErrors()) {
-            return page(page, null, HttpStatus.UNPROCESSABLE_ENTITY);
+            return page(page, null, HttpStatus.UNPROCESSABLE_CONTENT);
         }
         // Visitors cannot see this field, so only a spam program fills it in
         if (!website.isBlank()) {
