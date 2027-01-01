@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<section th:fragment="section" class="section" th:id="${view.id}"
+         th:classappend="${section.showForm} ? 'contact' : 'contact-band'">
+  <th:block th:replace="~{fragments :: heading}"></th:block>
+  <div class="contact-form" th:if="${section.showForm}">
+    <div role="status" th:if="${sent}">
+      <h2>Mesazhi u dërgua</h2>
+      <p>Faleminderit! Do t'ju kontaktojmë së shpejti.</p>
+    </div>
+    <!-- novalidate: the browser's own messages would be in the browser's language -->
+    <form method="post" novalidate th:unless="${sent}" th:action="@{${path}} + ${view.anchor()}"
+          th:object="${contactRequest}">
+      <p class="failure" role="alert" th:if="${failure != null}" th:text="${failure}">Failure</p>
+      <div th:replace="~{:: field('firstName', 'Emri', 100, 'given-name', null)}"></div>
+      <div th:replace="~{:: field('lastName', 'Mbiemri', 100, 'family-name', null)}"></div>
+      <div th:replace="~{:: field('replyTo', 'Email ose telefon', 200, 'email', 'Që t\'ju kthejmë përgjigje')}"></div>
+      <div th:replace="~{:: field('subject', 'Subjekti', 150, 'off', null)}"></div>
+      <div th:replace="~{:: field('message', 'Mesazhi', 5000, 'off', null)}"></div>
+      <!-- A trap for spam programs, see PageController -->
+      <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-label="Lëreni bosh"></div>
+      <button type="submit">Dërgo mesazhin</button>
+    </form>
+  </div>
+  <div th:replace="~{fragments :: contactDetails}"></div>
+  <a class="button button-primary" th:if="${!section.showForm and section.button != null}"
+     th:href="${section.button.url}" th:text="${section.button.label}">Button</a>
+</section>
+
+<div th:fragment="field(name, label, max, autocomplete, hint)" class="field"
+     th:with="invalid=${#fields.hasErrors('__${name}__')}, value=*{__${name}__}"
+     th:classappend="${name == 'message'} ? 'field-wide'">
+  <label th:for="${name}" th:text="${label}">Label</label>
+  <input th:unless="${name == 'message'}" type="text" required
+         th:id="${name}" th:name="${name}" th:value="${value}" th:maxlength="${max}" th:autocomplete="${autocomplete}"
+         th:attr="aria-invalid=${invalid ? 'true' : null}"
+         th:aria-describedby="${(hint != null ? name + '-hint ' : '') + (invalid ? name + '-error' : '')}">
+  <textarea th:if="${name == 'message'}" rows="5" required
+            th:id="${name}" th:name="${name}" th:text="${value}" th:maxlength="${max}"
+            th:attr="aria-invalid=${invalid ? 'true' : null}"
+            th:aria-describedby="${invalid ? name + '-error' : ''}"></textarea>
+  <span class="hint" th:if="${hint != null}" th:id="|${name}-hint|" th:text="${hint}">Hint</span>
+  <span class="error" th:if="${invalid}" th:id="|${name}-error|" th:text="${#fields.errors('__${name}__')[0]}">Error</span>
+</div>
+</body>
+</html>

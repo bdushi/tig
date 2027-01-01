@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org" th:fragment="html(main, title)">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title ?: meta.title}">Title</title>
+  <th:block th:if="${meta != null}">
+    <meta name="description" th:content="${meta.description}">
+    <link rel="canonical" th:href="${meta.url}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" th:content="${settings.siteName}">
+    <meta property="og:title" th:content="${meta.title}">
+    <meta property="og:description" th:content="${meta.description}">
+    <meta property="og:url" th:content="${meta.url}">
+    <meta property="og:image" th:if="${meta.image != null}" th:content="${meta.image}">
+  </th:block>
+  <link rel="icon" type="image/png" sizes="512x512" th:href="@{/icons/icon.png}">
+  <link rel="stylesheet" th:href="@{${themeUrl}}">
+  <link rel="stylesheet" th:href="@{/assets/styles.css}">
+  <script defer th:src="@{/assets/site.js}"></script>
+</head>
+<body class="site">
+  <header class="site-header">
+    <a class="brand" href="/" th:text="${settings.siteName}">Site name</a>
+    <nav aria-label="Menuja kryesore">
+      <a th:each="link : ${settings.menu}" th:href="${link.url}" th:text="${link.label}"
+         th:attr="aria-current=${path == null or !link.isCurrent(path) ? null : (link.url == path ? 'page' : 'true')}">Link</a>
+    </nav>
+  </header>
+  <main th:replace="${main}"></main>
+  <footer class="site-footer">
+    <span th:text="|© ${year} ${contact.name}|">© Name</span>
+    <a th:href="|mailto:${contact.email}|" th:text="${contact.email}">Email</a>
+  </footer>
+</body>
+</html>

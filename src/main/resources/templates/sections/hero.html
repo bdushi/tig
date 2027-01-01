@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<section th:fragment="section" class="hero" th:id="${view.id}">
+  <div class="hero-text">
+    <th:block th:replace="~{fragments :: heading}"></th:block>
+    <div class="paragraphs">
+      <p th:each="paragraph : ${section.paragraphs()}" th:text="${paragraph}">Text</p>
+    </div>
+    <div class="actions" th:unless="${section.buttons.isEmpty()}">
+      <a th:each="link, item : ${section.buttons}" class="button"
+         th:classappend="${item.first} ? 'button-primary' : 'button-quiet'"
+         th:href="${link.url}" th:text="${link.label}">Button</a>
+    </div>
+  </div>
+  <img class="hero-photo" fetchpriority="high" th:src="${section.image.url}" th:alt="${section.image.alt}">
+</section>
+</body>
+</html>

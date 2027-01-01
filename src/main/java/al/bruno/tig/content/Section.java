@@ -8,6 +8,9 @@ public sealed interface Section {
     String title();
 
     record Hero(String title, String text, Photo image, List<Link> buttons) implements Section {
+        public List<String> paragraphs() {
+            return splitParagraphs(text);
+        }
     }
 
     record Welding(String title, List<Step> steps) implements Section {
@@ -24,5 +27,13 @@ public sealed interface Section {
     }
 
     record Text(String title, String text) implements Section {
+        public List<String> paragraphs() {
+            return splitParagraphs(text);
+        }
+    }
+
+    /** Empty lines separate paragraphs. */
+    private static List<String> splitParagraphs(String text) {
+        return List.of(text.strip().split("\\R\\s*\\R"));
     }
 }

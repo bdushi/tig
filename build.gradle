@@ -1,14 +1,5 @@
-buildscript {
-	repositories {
-		mavenCentral()
-		maven { setUrl("https://maven.vaadin.com/vaadin-prereleases") }
-		maven { setUrl("https://repo.spring.io/milestone") }
-	}
-}
-
 plugins {
 	id 'java'
-	id 'com.vaadin'
 	id 'org.springframework.boot' version '3.4.7'
 	id 'io.spring.dependency-management' version '1.1.7'
 }
@@ -19,25 +10,16 @@ java {
 	}
 }
 
-
 repositories {
 	mavenCentral()
-	maven { setUrl("https://maven.vaadin.com/vaadin-prereleases") }
-	maven { setUrl("https://maven.vaadin.com/vaadin-addons") }
 }
 
 dependencies {
-	implementation('com.vaadin:vaadin-spring-boot-starter') {
-		// Views are plain Vaadin Flow (Java), so Hilla is not needed
-		exclude group: 'com.vaadin', module: 'hilla'
-		exclude group: 'com.vaadin', module: 'hilla-dev'
-	}
-	implementation 'org.parttio:line-awesome:1.1.0'
-	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	implementation 'org.springframework.boot:spring-boot-starter-mail'
 	implementation 'com.contentful.java:java-sdk:10.6.1'
-	runtimeOnly 'com.h2database:h2'
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -49,9 +31,3 @@ tasks.named('test') {
 
 // The Contentful SDK's HTTP client (OkHttp 5) needs a newer Kotlin than Spring Boot 3.4 manages
 ext['kotlin.version'] = '2.2.0'
-
-dependencyManagement {
-	imports {
-		mavenBom "com.vaadin:vaadin-bom:$vaadinVersion"
-	}
-}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<section th:fragment="section" class="section" th:id="${view.id}"
+         th:with="selected=${section.showFilter ? category : null}">
+  <th:block th:replace="~{fragments :: heading}"></th:block>
+  <nav class="filter" aria-label="Filtro punët" th:if="${section.showFilter}">
+    <a th:href="@{${path}} + ${view.anchor()}"
+       th:attr="aria-current=${selected == null ? 'true' : null}">Të gjitha</a>
+    <a th:each="option : ${categories}" th:href="@{${path}(category=${option.name})} + ${view.anchor()}"
+       th:attr="aria-current=${option == selected ? 'true' : null}">
+      <span th:replace="~{fragments :: category(${option})}"></span>
+    </a>
+  </nav>
+  <div class="project-grid">
+    <a class="project-card" th:each="project : ${projects}"
+       th:if="${selected == null or project.category == selected}" th:href="@{${project.path()}}">
+      <div class="project-photo"><img alt="" loading="lazy" th:src="${project.cover.thumbnailUrl}"></div>
+      <span th:replace="~{fragments :: category(${project.category})}"></span>
+      <span class="project-name" th:text="${project.name}">Project</span>
+    </a>
+  </div>
+</section>
+</body>
+</html>

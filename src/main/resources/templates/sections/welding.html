@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Cross-section of a pipe joint that fills up as the visitor steps through three welding passes and an X-ray.
+  The selected step drives the drawing, see "Weld diagram" in styles.css.
+-->
+<section th:fragment="section" class="section" th:id="${view.id}">
+  <th:block th:replace="~{fragments :: heading}"></th:block>
+  <div class="weld">
+    <svg class="weld-drawing" viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect class="film" width="640" height="320"/>
+      <path class="steel" d="M0 110H230L306 240V260H0Z"/>
+      <path class="steel" d="M640 110H410L334 240V260H640Z"/>
+      <path class="pass pass-3" d="M256.3 155Q320 167 383.7 155L410 110H418Q320 78 222 110H230Z"/>
+      <path class="pass pass-2" d="M285.5 205Q320 215 354.5 205L383.7 155Q320 167 256.3 155Z"/>
+      <path class="pass pass-1" d="M306 240V260Q320 278 334 260V240L354.5 205Q320 215 285.5 205Z"/>
+    </svg>
+    <div class="weld-steps">
+      <fieldset>
+        <legend class="visually-hidden">Hapat e saldimit</legend>
+        <label th:each="step, item : ${section.steps}">
+          <input class="visually-hidden" type="radio" autocomplete="off"
+                 th:name="|${view.id}-step|" th:value="${item.count}" th:checked="${item.first}">
+          <span th:text="${step.name}">Step</span>
+        </label>
+      </fieldset>
+      <div aria-live="polite">
+        <p th:each="step, item : ${section.steps}" th:data-step="${item.count}" th:text="${step.description}">Text</p>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

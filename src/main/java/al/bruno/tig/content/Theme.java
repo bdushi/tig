@@ -16,7 +16,7 @@ public record Theme(
         }
     }
 
-    /** The CSS variables that themes/tig/styles.css is built on. */
+    /** The CSS variables that static/assets/styles.css is built on. */
     public String toCss() {
         return """
                 html {

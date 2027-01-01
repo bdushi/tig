@@ -1,2 +1,0 @@
-INSERT INTO "HOME" (VERSION, TITLE, DESCRIPTION, HERO, DATE_CREATED, LAST_UPDATED)
-VALUES (1, 'Saldime me Tig', '<p>Grup Saldim-Montimi.<br> Ofrojme saldime dhe montime te tubacioneve teknologjike, makinerive, pompave, depozitave.<br> Saldimi: pasada e pare behet me tig, pasada e dyte dhe e trete me elektrode.<br> Saldimet kontrollohen me rreze-x.<br> Me shume vjet eksperience ne kete fushe.<br> Na kontaktoni.</p>', '/', CURRENT_TIMESTAMP(), CURRENT_TIMESTAMP());

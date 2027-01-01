@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<section th:fragment="section" class="section" th:id="${view.id}">
+  <th:block th:replace="~{fragments :: heading}"></th:block>
+  <div class="paragraphs">
+    <p th:each="paragraph : ${section.paragraphs()}" th:text="${paragraph}">Text</p>
+  </div>
+</section>
+</body>
+</html>
