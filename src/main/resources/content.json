@@ -1,0 +1,2475 @@
+{
+  "contentTypes": [
+    {
+      "sys": {
+        "id": "theme",
+        "type": "ContentType",
+        "publishedVersion": 1
+      },
+      "name": "Theme",
+      "displayField": "name",
+      "description": "Colours, font and shape of the whole site",
+      "fields": [
+        {
+          "id": "name",
+          "name": "Name",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        },
+        {
+          "id": "primaryColor",
+          "name": "Primary colour",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "regexp": {
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "flags": null
+              },
+              "message": "A colour like #0b4a94"
+            }
+          ]
+        },
+        {
+          "id": "accentColor",
+          "name": "Accent colour",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "regexp": {
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "flags": null
+              },
+              "message": "A colour like #0b4a94"
+            }
+          ]
+        },
+        {
+          "id": "backgroundColor",
+          "name": "Background colour",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "regexp": {
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "flags": null
+              },
+              "message": "A colour like #0b4a94"
+            }
+          ]
+        },
+        {
+          "id": "surfaceColor",
+          "name": "Surface colour",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "regexp": {
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "flags": null
+              },
+              "message": "A colour like #0b4a94"
+            }
+          ]
+        },
+        {
+          "id": "textColor",
+          "name": "Text colour",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "regexp": {
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "flags": null
+              },
+              "message": "A colour like #0b4a94"
+            }
+          ]
+        },
+        {
+          "id": "font",
+          "name": "Font",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "in": [
+                "Saira",
+                "Sans",
+                "Serif"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cornerRadius",
+          "name": "Corner radius (px)",
+          "type": "Integer",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "range": {
+                "min": 0,
+                "max": 32
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "link",
+        "type": "ContentType",
+        "publishedVersion": 1
+      },
+      "name": "Link",
+      "displayField": "label",
+      "description": "A menu item or button",
+      "fields": [
+        {
+          "id": "label",
+          "name": "Label",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        },
+        {
+          "id": "url",
+          "name": "Address",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "regexp": {
+                "pattern": "^(/|https://|mailto:|tel:)",
+                "flags": null
+              },
+              "message": "A page path like /punet, or an https://, mailto: or tel: address"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "siteSettings",
+        "type": "ContentType",
+        "publishedVersion": 1
+      },
+      "name": "Site settings",
+      "displayField": "siteName",
+      "description": "One entry: name, theme and menu of the site",
+      "fields": [
+        {
+          "id": "siteName",
+          "name": "Site name",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        },
+        {
+          "id": "description",
+          "name": "Description for search engines",
+          "type": "Text",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Link",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "linkContentType": [
+                "theme"
+              ]
+            }
+          ],
+          "linkType": "Entry"
+        },
+        {
+          "id": "menu",
+          "name": "Menu",
+          "type": "Array",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [],
+          "items": {
+            "type": "Link",
+            "linkType": "Entry",
+            "validations": [
+              {
+                "linkContentType": [
+                  "link"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "page",
+        "type": "ContentType",
+        "publishedVersion": 1
+      },
+      "name": "Page",
+      "displayField": "title",
+      "description": "",
+      "fields": [
+        {
+          "id": "title",
+          "name": "Title",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        },
+        {
+          "id": "path",
+          "name": "Path",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "unique": true
+            },
+            {
+              "regexp": {
+                "pattern": "^/([a-z0-9-]+(/[a-z0-9-]+)*)?$",
+                "flags": null
+              },
+              "message": "Starts with /, the home page is just /"
+            }
+          ]
+        },
+        {
+          "id": "sections",
+          "name": "Sections",
+          "type": "Array",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [],
+          "items": {
+            "type": "Link",
+            "linkType": "Entry",
+            "validations": [
+              {
+                "linkContentType": [
+                  "heroSection",
+                  "weldingSection",
+                  "projectsSection",
+                  "contactSection",
+                  "textSection"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "heroSection",
+        "type": "ContentType",
+        "publishedVersion": 1
+      },
+      "name": "Section: hero",
+      "displayField": "title",
+      "description": "",
+      "fields": [
+        {
+          "id": "title",
+          "name": "Title",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        },
+        {
+          "id": "text",
+          "name": "Text",
+          "type": "Text",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        },
+        {
+          "id": "image",
+          "name": "Image",
+          "type": "Link",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "linkMimetypeGroup": [
+                "image"
+              ]
+            }
+          ],
+          "linkType": "Asset"
+        },
+        {
+          "id": "buttons",
+          "name": "Buttons",
+          "type": "Array",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false,
+          "validations": [],
+          "items": {
+            "type": "Link",
+            "linkType": "Entry",
+            "validations": [
+              {
+                "linkContentType": [
+                  "link"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "weldingSection",
+        "type": "ContentType",
+        "publishedVersion": 1
+      },
+      "name": "Section: welding steps",
+      "displayField": "title",
+      "description": "The drawing has exactly four steps",
+      "fields": [
+        {
+          "id": "title",
+          "name": "Title",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        },
+        {
+          "id": "steps",
+          "name": "Steps",
+          "type": "Array",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "size": {
+                "min": 4,
+                "max": 4
+              }
+            }
+          ],
+          "items": {
+            "type": "Link",
+            "linkType": "Entry",
+            "validations": [
+              {
+                "linkContentType": [
+                  "weldingStep"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "weldingStep",
+        "type": "ContentType",
+        "publishedVersion": 1
+      },
+      "name": "Welding step",
+      "displayField": "name",
+      "description": "",
+      "fields": [
+        {
+          "id": "name",
+          "name": "Name",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        },
+        {
+          "id": "description",
+          "name": "Description",
+          "type": "Text",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "projectsSection",
+        "type": "ContentType",
+        "publishedVersion": 1
+      },
+      "name": "Section: projects",
+      "displayField": "title",
+      "description": "",
+      "fields": [
+        {
+          "id": "title",
+          "name": "Title",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        },
+        {
+          "id": "showFilter",
+          "name": "Show category filter",
+          "type": "Boolean",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "contactSection",
+        "type": "ContentType",
+        "publishedVersion": 1
+      },
+      "name": "Section: contact",
+      "displayField": "title",
+      "description": "",
+      "fields": [
+        {
+          "id": "title",
+          "name": "Title",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        },
+        {
+          "id": "showForm",
+          "name": "Show contact form",
+          "type": "Boolean",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        },
+        {
+          "id": "button",
+          "name": "Button (without form)",
+          "type": "Link",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "linkContentType": [
+                "link"
+              ]
+            }
+          ],
+          "linkType": "Entry"
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "textSection",
+        "type": "ContentType",
+        "publishedVersion": 1
+      },
+      "name": "Section: text",
+      "displayField": "title",
+      "description": "Paragraphs are separated by an empty line",
+      "fields": [
+        {
+          "id": "title",
+          "name": "Title",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        },
+        {
+          "id": "text",
+          "name": "Text",
+          "type": "Text",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "category",
+        "type": "ContentType",
+        "publishedVersion": 1
+      },
+      "name": "Project category",
+      "displayField": "name",
+      "description": "",
+      "fields": [
+        {
+          "id": "name",
+          "name": "Name",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        },
+        {
+          "id": "color",
+          "name": "Pipe colour",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "regexp": {
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "flags": null
+              },
+              "message": "A colour like #0b4a94"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "project",
+        "type": "ContentType",
+        "publishedVersion": 1
+      },
+      "name": "Project",
+      "displayField": "name",
+      "description": "",
+      "fields": [
+        {
+          "id": "name",
+          "name": "Name",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        },
+        {
+          "id": "slug",
+          "name": "Slug",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "unique": true
+            },
+            {
+              "regexp": {
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                "flags": null
+              },
+              "message": "Lowercase letters, digits and hyphens only"
+            }
+          ]
+        },
+        {
+          "id": "category",
+          "name": "Category",
+          "type": "Link",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "linkContentType": [
+                "category"
+              ]
+            }
+          ],
+          "linkType": "Entry"
+        },
+        {
+          "id": "coverImage",
+          "name": "Cover image",
+          "type": "Link",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "linkMimetypeGroup": [
+                "image"
+              ]
+            }
+          ],
+          "linkType": "Asset"
+        },
+        {
+          "id": "photos",
+          "name": "Photos",
+          "type": "Array",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "size": {
+                "min": 1
+              }
+            }
+          ],
+          "items": {
+            "type": "Link",
+            "linkType": "Asset",
+            "validations": [
+              {
+                "linkMimetypeGroup": [
+                  "image"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "order",
+          "name": "Order",
+          "type": "Integer",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "contactInfo",
+        "type": "ContentType",
+        "publishedVersion": 1
+      },
+      "name": "Contact info",
+      "displayField": "name",
+      "description": "",
+      "fields": [
+        {
+          "id": "name",
+          "name": "Name",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        },
+        {
+          "id": "phones",
+          "name": "Phones",
+          "type": "Array",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": [],
+          "items": {
+            "type": "Symbol",
+            "validations": []
+          }
+        },
+        {
+          "id": "email",
+          "name": "Email",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        },
+        {
+          "id": "address",
+          "name": "Address",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false,
+          "validations": []
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "sys": {
+        "id": "ImpGazD-1",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Impianti i gazit të lëngshëm, Porto Romano, Durrës, foto 1"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/ImpGazD/img1.jpg",
+            "fileName": "ImpGazD-1.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "ImpGazD-2",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Impianti i gazit të lëngshëm, Porto Romano, Durrës, foto 2"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/ImpGazD/img2.jpg",
+            "fileName": "ImpGazD-2.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "ImpGazD-3",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Impianti i gazit të lëngshëm, Porto Romano, Durrës, foto 3"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/ImpGazD/img3.jpg",
+            "fileName": "ImpGazD-3.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "ImpGazD-4",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Impianti i gazit të lëngshëm, Porto Romano, Durrës, foto 4"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/ImpGazD/img4.jpg",
+            "fileName": "ImpGazD-4.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "ImpGazD-5",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Impianti i gazit të lëngshëm, Porto Romano, Durrës, foto 5"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/ImpGazD/img5.jpg",
+            "fileName": "ImpGazD-5.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "ImpGazD-6",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Impianti i gazit të lëngshëm, Porto Romano, Durrës, foto 6"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/ImpGazD/img6.jpg",
+            "fileName": "ImpGazD-6.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "ImpGazD-7",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Impianti i gazit të lëngshëm, Porto Romano, Durrës, foto 7"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/ImpGazD/img7.jpg",
+            "fileName": "ImpGazD-7.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "ImpGazD-8",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Impianti i gazit të lëngshëm, Porto Romano, Durrës, foto 8"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/ImpGazD/img8.jpg",
+            "fileName": "ImpGazD-8.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "ImpGazD-9",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Impianti i gazit të lëngshëm, Porto Romano, Durrës, foto 9"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/ImpGazD/img9.jpg",
+            "fileName": "ImpGazD-9.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "ImpUjrave-1",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Impianti i ujërave të përdorura, Sarandë, Lezhë, foto 1"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/ImpUjrave/img1.jpg",
+            "fileName": "ImpUjrave-1.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "ImpUjrave-2",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Impianti i ujërave të përdorura, Sarandë, Lezhë, foto 2"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/ImpUjrave/img2.jpg",
+            "fileName": "ImpUjrave-2.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "ImpUjrave-3",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Impianti i ujërave të përdorura, Sarandë, Lezhë, foto 3"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/ImpUjrave/img3.jpg",
+            "fileName": "ImpUjrave-3.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "ImpUjrave-4",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Impianti i ujërave të përdorura, Sarandë, Lezhë, foto 4"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/ImpUjrave/img4.jpg",
+            "fileName": "ImpUjrave-4.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "KolNaftes-1",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Kolektori i naftës, Marinëz, foto 1"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/KolNaftes/img1.jpg",
+            "fileName": "KolNaftes-1.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "KolNaftes-2",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Dy saldatorë duke salduar një tubacion"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/KolNaftes/img2.jpg",
+            "fileName": "KolNaftes-2.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "KolNaftes-3",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Kolektori i naftës, Marinëz, foto 3"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/KolNaftes/img3.jpg",
+            "fileName": "KolNaftes-3.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "KolNaftes-4",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Kolektori i naftës, Marinëz, foto 4"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/KolNaftes/img4.jpg",
+            "fileName": "KolNaftes-4.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "KolNaftes-5",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Kolektori i naftës, Marinëz, foto 5"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/KolNaftes/img5.jpg",
+            "fileName": "KolNaftes-5.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "KolNaftes-6",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Kolektori i naftës, Marinëz, foto 6"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/KolNaftes/img6.jpg",
+            "fileName": "KolNaftes-6.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "HidKukes-1",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Hidrocentralet në luginën e Vanave, Kukës, foto 1"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/HidKukes/img1.jpg",
+            "fileName": "HidKukes-1.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "HidKukes-2",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Hidrocentralet në luginën e Vanave, Kukës, foto 2"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/HidKukes/img2.jpg",
+            "fileName": "HidKukes-2.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "HidKukes-3",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Hidrocentralet në luginën e Vanave, Kukës, foto 3"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/HidKukes/img3.jpg",
+            "fileName": "HidKukes-3.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "HidKukes-4",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Hidrocentralet në luginën e Vanave, Kukës, foto 4"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/HidKukes/img4.jpg",
+            "fileName": "HidKukes-4.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "HidKukes-5",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Hidrocentralet në luginën e Vanave, Kukës, foto 5"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/HidKukes/img5.jpg",
+            "fileName": "HidKukes-5.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "MoliVeriut-1",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Moli i veriut, porti i hidrokarbureve, Porto Romano, foto 1"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/MoliVeriut/img1.jpg",
+            "fileName": "MoliVeriut-1.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "MoliVeriut-2",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Moli i veriut, porti i hidrokarbureve, Porto Romano, foto 2"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/MoliVeriut/img2.jpg",
+            "fileName": "MoliVeriut-2.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "MoliVeriut-3",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Moli i veriut, porti i hidrokarbureve, Porto Romano, foto 3"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/MoliVeriut/img3.jpg",
+            "fileName": "MoliVeriut-3.jpg",
+            "contentType": "image/jpeg"
+          }
+        }
+      }
+    }
+  ],
+  "entries": [
+    {
+      "sys": {
+        "id": "theme-default",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "theme"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "name": {
+          "en-US": "Saldime Tig"
+        },
+        "primaryColor": {
+          "en-US": "#0b4a94"
+        },
+        "accentColor": {
+          "en-US": "#f4c81c"
+        },
+        "backgroundColor": {
+          "en-US": "#ffffff"
+        },
+        "surfaceColor": {
+          "en-US": "#e6ebee"
+        },
+        "textColor": {
+          "en-US": "#17242e"
+        },
+        "font": {
+          "en-US": "Saira"
+        },
+        "cornerRadius": {
+          "en-US": 4
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "link-home",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "link"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "label": {
+          "en-US": "Kreu"
+        },
+        "url": {
+          "en-US": "/"
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "link-projects",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "link"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "label": {
+          "en-US": "Punët"
+        },
+        "url": {
+          "en-US": "/punet"
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "link-contact",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "link"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "label": {
+          "en-US": "Kontakt"
+        },
+        "url": {
+          "en-US": "/kontakt"
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "button-contact",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "link"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "label": {
+          "en-US": "Na kontaktoni"
+        },
+        "url": {
+          "en-US": "/kontakt"
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "button-projects",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "link"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "label": {
+          "en-US": "Shiko punët"
+        },
+        "url": {
+          "en-US": "/punet"
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "button-write",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "link"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "label": {
+          "en-US": "Na shkruani"
+        },
+        "url": {
+          "en-US": "/kontakt"
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "settings",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "siteSettings"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "siteName": {
+          "en-US": "Saldime Tig"
+        },
+        "description": {
+          "en-US": "Grup saldim-montimi: saldime dhe montime të tubacioneve teknologjike, makinerive, pompave dhe depozitave."
+        },
+        "theme": {
+          "en-US": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Entry",
+              "id": "theme-default"
+            }
+          }
+        },
+        "menu": {
+          "en-US": [
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "link-home"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "link-projects"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "link-contact"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "step-1",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "weldingStep"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "name": {
+          "en-US": "Pasada e parë"
+        },
+        "description": {
+          "en-US": "Pasada e parë bëhet me TIG."
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "step-2",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "weldingStep"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "name": {
+          "en-US": "Pasada e dytë"
+        },
+        "description": {
+          "en-US": "Pasada e dytë bëhet me elektrodë."
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "step-3",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "weldingStep"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "name": {
+          "en-US": "Pasada e tretë"
+        },
+        "description": {
+          "en-US": "Edhe pasada e tretë bëhet me elektrodë dhe mbyll saldimin."
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "step-4",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "weldingStep"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "name": {
+          "en-US": "Kontrolli me rreze X"
+        },
+        "description": {
+          "en-US": "Saldimet kontrollohen me rreze X."
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "home-hero",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "heroSection"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Saldime Tig"
+        },
+        "text": {
+          "en-US": "Grup saldim-montimi. Ofrojmë saldime dhe montime të tubacioneve teknologjike, makinerive, pompave dhe depozitave.\n\nMe shumë vjet eksperiencë në këtë fushë."
+        },
+        "image": {
+          "en-US": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Asset",
+              "id": "KolNaftes-2"
+            }
+          }
+        },
+        "buttons": {
+          "en-US": [
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "button-contact"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "button-projects"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "home-welding",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "weldingSection"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Si e saldojmë një tubacion"
+        },
+        "steps": {
+          "en-US": [
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "step-1"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "step-2"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "step-3"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "step-4"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "home-projects",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "projectsSection"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Punët tona"
+        },
+        "showFilter": {
+          "en-US": false
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "home-contact",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "contactSection"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Keni një punë për ne?"
+        },
+        "showForm": {
+          "en-US": false
+        },
+        "button": {
+          "en-US": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Entry",
+              "id": "button-write"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "projects-list",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "projectsSection"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Punët"
+        },
+        "showFilter": {
+          "en-US": true
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "contact-form",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "contactSection"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Kontakt"
+        },
+        "showForm": {
+          "en-US": true
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "page-home",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "page"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Kreu"
+        },
+        "path": {
+          "en-US": "/"
+        },
+        "sections": {
+          "en-US": [
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "home-hero"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "home-welding"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "home-projects"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "home-contact"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "page-projects",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "page"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Punët"
+        },
+        "path": {
+          "en-US": "/punet"
+        },
+        "sections": {
+          "en-US": [
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "projects-list"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "page-contact",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "page"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Kontakt"
+        },
+        "path": {
+          "en-US": "/kontakt"
+        },
+        "sections": {
+          "en-US": [
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "contact-form"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "category-gas",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "category"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "name": {
+          "en-US": "Gaz"
+        },
+        "color": {
+          "en-US": "#f4c81c"
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "category-water",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "category"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "name": {
+          "en-US": "Ujë"
+        },
+        "color": {
+          "en-US": "#2f8fd8"
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "category-oil",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "category"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "name": {
+          "en-US": "Naftë"
+        },
+        "color": {
+          "en-US": "#7a4a2b"
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "impianti-i-gazit-porto-romano",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "project"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "name": {
+          "en-US": "Impianti i gazit të lëngshëm, Porto Romano, Durrës"
+        },
+        "slug": {
+          "en-US": "impianti-i-gazit-porto-romano"
+        },
+        "coverImage": {
+          "en-US": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Asset",
+              "id": "ImpGazD-6"
+            }
+          }
+        },
+        "photos": {
+          "en-US": [
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "ImpGazD-1"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "ImpGazD-2"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "ImpGazD-3"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "ImpGazD-4"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "ImpGazD-5"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "ImpGazD-6"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "ImpGazD-7"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "ImpGazD-8"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "ImpGazD-9"
+              }
+            }
+          ]
+        },
+        "order": {
+          "en-US": 1
+        },
+        "category": {
+          "en-US": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Entry",
+              "id": "category-gas"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "impianti-i-ujrave-sarande-lezhe",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "project"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "name": {
+          "en-US": "Impianti i ujërave të përdorura, Sarandë, Lezhë"
+        },
+        "slug": {
+          "en-US": "impianti-i-ujrave-sarande-lezhe"
+        },
+        "coverImage": {
+          "en-US": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Asset",
+              "id": "ImpUjrave-3"
+            }
+          }
+        },
+        "photos": {
+          "en-US": [
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "ImpUjrave-1"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "ImpUjrave-2"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "ImpUjrave-3"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "ImpUjrave-4"
+              }
+            }
+          ]
+        },
+        "order": {
+          "en-US": 2
+        },
+        "category": {
+          "en-US": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Entry",
+              "id": "category-water"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "kolektori-i-naftes-marinez",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "project"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "name": {
+          "en-US": "Kolektori i naftës, Marinëz"
+        },
+        "slug": {
+          "en-US": "kolektori-i-naftes-marinez"
+        },
+        "coverImage": {
+          "en-US": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Asset",
+              "id": "KolNaftes-4"
+            }
+          }
+        },
+        "photos": {
+          "en-US": [
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "KolNaftes-1"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "KolNaftes-2"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "KolNaftes-3"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "KolNaftes-4"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "KolNaftes-5"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "KolNaftes-6"
+              }
+            }
+          ]
+        },
+        "order": {
+          "en-US": 3
+        },
+        "category": {
+          "en-US": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Entry",
+              "id": "category-oil"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "hidrocentralet-kukes",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "project"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "name": {
+          "en-US": "Hidrocentralet në luginën e Vanave, Kukës"
+        },
+        "slug": {
+          "en-US": "hidrocentralet-kukes"
+        },
+        "coverImage": {
+          "en-US": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Asset",
+              "id": "HidKukes-2"
+            }
+          }
+        },
+        "photos": {
+          "en-US": [
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "HidKukes-1"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "HidKukes-2"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "HidKukes-3"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "HidKukes-4"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "HidKukes-5"
+              }
+            }
+          ]
+        },
+        "order": {
+          "en-US": 4
+        },
+        "category": {
+          "en-US": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Entry",
+              "id": "category-water"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "moli-i-veriut-porto-romano",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "project"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "name": {
+          "en-US": "Moli i veriut, porti i hidrokarbureve, Porto Romano"
+        },
+        "slug": {
+          "en-US": "moli-i-veriut-porto-romano"
+        },
+        "coverImage": {
+          "en-US": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Asset",
+              "id": "MoliVeriut-2"
+            }
+          }
+        },
+        "photos": {
+          "en-US": [
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "MoliVeriut-1"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "MoliVeriut-2"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Asset",
+                "id": "MoliVeriut-3"
+              }
+            }
+          ]
+        },
+        "order": {
+          "en-US": 5
+        },
+        "category": {
+          "en-US": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Entry",
+              "id": "category-oil"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sys": {
+        "id": "contact",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "contactInfo"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "name": {
+          "en-US": "Vangjel Dushi"
+        },
+        "phones": {
+          "en-US": [
+            "068 36 65 198",
+            "066 56 49 350"
+          ]
+        },
+        "email": {
+          "en-US": "vangjeldushi@gmail.com"
+        },
+        "address": {
+          "en-US": "Lushnjë, Albania"
+        }
+      }
+    }
+  ]
+}

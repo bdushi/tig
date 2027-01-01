@@ -21,7 +21,6 @@ public abstract class AbstractEntity {
     private Long id;
 
     @Version
-    @Column(unique = true)
     private int version;
 
     private OffsetDateTime dateCreated;

@@ -8,7 +8,31 @@ logging:
 vaadin:
   launch-browser: true
 
+contentful:
+  # Without a space id and token the site shows the content bundled in BundledContentSource
+  space-id: ${CONTENTFUL_SPACE_ID:}
+  delivery-token: ${CONTENTFUL_DELIVERY_TOKEN:}
+  environment: ${CONTENTFUL_ENVIRONMENT:master}
+  refresh-interval: 5m
+
+contact:
+  # Sender of the contact form emails; must be an address the SMTP server accepts
+  mail-from: ${CONTACT_MAIL_FROM:${spring.mail.username:}}
+
 spring:
+  config:
+    # Tokens and passwords, see .env.example
+    import: optional:file:.env[.properties]
+  # Set SPRING_MAIL_HOST, SPRING_MAIL_USERNAME and SPRING_MAIL_PASSWORD to enable the contact form
+  mail:
+    port: 587
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.starttls.required: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
   mustache:
     check-template-location: false
   datasource:
