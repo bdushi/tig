@@ -59,7 +59,7 @@ final class BundledContentSource {
         return StreamSupport.stream(values.spliterator(), false).map(this::value).toList();
     }
 
-    /** The files are bundled in META-INF/resources, each with an 800px wide copy. */
+    /** The files are in static/photos, each with an 800px wide copy. */
     private static Photo photo(JsonNode asset) {
         var fields = asset.get("fields");
         var url = fields.get("file").get(LOCALE).get("url").asString().substring(1);

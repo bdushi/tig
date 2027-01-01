@@ -62,7 +62,9 @@ One visitor can send five messages in ten minutes. Behind a reverse proxy, make 
 | `web`                            | Chooses the page for an address and receives the contact form  |
 | `contact`                        | Checks and emails contact messages                             |
 | `resources/templates`            | The HTML, with one file per section type in `sections`         |
-| `resources/static/assets`        | Styles, font and script; there is no separate frontend build   |
+| `resources/static/assets`        | Styles, font, icon and script; there is no frontend build      |
+| `resources/content.json`         | Content for the import, and shown when Contentful is not used  |
+| `resources/static/photos`        | The photos that belong to `content.json`                       |
 
 ## Tests and production build
 

@@ -20,4 +20,4 @@ npx --yes contentful-import@10.6.6 \
   --management-token "$token" \
   --content-file src/main/resources/content.json \
   --upload-assets \
-  --assets-directory src/main/resources/META-INF/resources
+  --assets-directory src/main/resources/static

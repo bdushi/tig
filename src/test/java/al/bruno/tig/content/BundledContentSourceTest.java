@@ -15,7 +15,7 @@ class BundledContentSourceTest {
                 .flatMap(project -> project.photos().stream())
                 .flatMap(photo -> Stream.of(photo.url(), photo.thumbnailUrl())))
                 .hasSize(2 * 27)
-                .allSatisfy(url -> assertThat(getClass().getResource("/META-INF/resources" + url)).isNotNull());
+                .allSatisfy(url -> assertThat(getClass().getResource("/static" + url)).isNotNull());
     }
 
     @Test

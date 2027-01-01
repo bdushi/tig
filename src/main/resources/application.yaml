@@ -6,7 +6,7 @@ server:
     enabled: true
 
 contentful:
-  # Without a space id and token the site shows the content bundled in BundledContentSource
+  # Without a space id and token the site shows the content bundled in content.json
   space-id: ${CONTENTFUL_SPACE_ID:}
   delivery-token: ${CONTENTFUL_DELIVERY_TOKEN:}
   environment: ${CONTENTFUL_ENVIRONMENT:master}

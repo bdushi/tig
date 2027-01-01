@@ -37,11 +37,9 @@ class WebConfig implements WebMvcConfigurer {
                 .setCacheControl(CacheControl.maxAge(Duration.ofDays(365)).cachePublic())
                 .resourceChain(true)
                 .addResolver(new VersionResourceResolver().addContentVersionStrategy("/**"));
-        for (var folder : new String[]{"photos", "icons"}) {
-            registry.addResourceHandler("/" + folder + "/**")
-                    .addResourceLocations("classpath:/META-INF/resources/" + folder + "/")
-                    .setCacheControl(CacheControl.maxAge(Duration.ofDays(1)).cachePublic());
-        }
+        registry.addResourceHandler("/photos/**")
+                .addResourceLocations("classpath:/static/photos/")
+                .setCacheControl(CacheControl.maxAge(Duration.ofDays(1)).cachePublic());
     }
 
     /** Puts the file hashes into the links that templates create with {@code @{...}}. */
