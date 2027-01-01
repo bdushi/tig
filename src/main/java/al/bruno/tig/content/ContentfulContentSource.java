@@ -25,13 +25,12 @@ final class ContentfulContentSource {
         client = builder.build();
     }
 
-    SiteContent load() {
+    List<Entry> load() {
         // The SDK caches content types, which would hide changes to the content model
         client.clearCache();
-        var entries = client.fetch(CDAEntry.class).include(3).limit(1000).all().items().stream()
+        return client.fetch(CDAEntry.class).include(3).limit(1000).all().items().stream()
                 .map(resource -> entry((CDAEntry) resource))
                 .toList();
-        return ContentMapper.map(entries);
     }
 
     private static Entry entry(CDAEntry source) {

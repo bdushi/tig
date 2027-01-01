@@ -3,13 +3,14 @@ package al.bruno.tig.web;
 import al.bruno.tig.content.ContactInfo;
 import al.bruno.tig.content.ContentService;
 import al.bruno.tig.content.SiteSettings;
+import org.springframework.boot.webmvc.autoconfigure.error.BasicErrorController;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
 import java.time.Year;
 
 /** What layout.html needs on every page, including error pages. */
-@ControllerAdvice
+@ControllerAdvice(assignableTypes = {PageController.class, BasicErrorController.class})
 class LayoutAdvice {
     private final ContentService contentService;
 

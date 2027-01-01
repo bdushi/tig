@@ -1,5 +1,6 @@
 package al.bruno.tig.contact;
 
+import al.bruno.tig.content.ContentProperties;
 import al.bruno.tig.content.ContentService;
 import al.bruno.tig.content.ContentfulProperties;
 import org.junit.jupiter.api.Test;
@@ -9,6 +10,7 @@ import org.springframework.mail.MailException;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 
+import java.nio.file.Path;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -18,7 +20,9 @@ import static org.mockito.Mockito.verify;
 
 class ContactMailerTest {
     private final ContentService content =
-            new ContentService(new ContentfulProperties("", "", "master", null, null));
+            new ContentService(
+                    new ContentfulProperties("", "", "master", null, null),
+                    new ContentProperties(Path.of("sites/saldime-tig"), Path.of("unused")));
 
     @Test
     void sendsMessageWithReplyAddress() {

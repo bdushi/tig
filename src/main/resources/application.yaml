@@ -20,8 +20,14 @@ management:
       # The website works without the mail server
       enabled: false
 
+content:
+  # Folder with content.json and photos, shown when Contentful is not configured
+  location: ${CONTENT_LOCATION:sites/saldime-tig}
+  # The latest content and photos from Contentful, for when it cannot be reached
+  cache-directory: ${CONTENT_CACHE_DIRECTORY:content-cache}
+
 contentful:
-  # Without a space id and token the site shows the content bundled in content.json
+  # Without a space id and token the site shows the folder above
   space-id: ${CONTENTFUL_SPACE_ID:}
   delivery-token: ${CONTENTFUL_DELIVERY_TOKEN:}
   environment: ${CONTENTFUL_ENVIRONMENT:master}

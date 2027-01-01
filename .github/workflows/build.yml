@@ -38,14 +38,17 @@ jobs:
           tags: tig:test
           cache-from: type=gha
           cache-to: type=gha,mode=max
-      # Without any settings the website must start and show the bundled content
+      # Also checks that the file system can be read-only, apart from the folder for saved content
       - name: Start the container and check the website
         run: |
-          docker run --detach --name tig --publish 8080:8080 --memory 512m --read-only --tmpfs /tmp tig:test
+          docker run --detach --name tig --publish 8080:8080 --memory 512m --read-only --tmpfs /tmp \
+            --volume "$PWD/sites/saldime-tig:/site:ro" --env CONTENT_LOCATION=/site tig:test
           trap 'docker logs tig' EXIT
           curl --silent --show-error --fail --retry 30 --retry-delay 1 --retry-all-errors --output health.json http://localhost:8080/actuator/health
           grep '"status":"UP"' health.json
           curl --silent --show-error --fail http://localhost:8080/ | grep '<h1>'
+          curl --silent --show-error --fail --output photo.jpg http://localhost:8080/photos/ImpGazD/img1.jpg
+          docker exec tig test -w /app/content-cache
           test "$(docker exec tig id -u)" != 0
 
   publish:

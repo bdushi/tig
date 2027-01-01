@@ -18,6 +18,6 @@ fi
 npx --yes contentful-import@10.6.6 \
   --space-id "$space" \
   --management-token "$token" \
-  --content-file src/main/resources/content.json \
+  --content-file sites/saldime-tig/content.json \
   --upload-assets \
-  --assets-directory src/main/resources/static
+  --assets-directory sites/saldime-tig

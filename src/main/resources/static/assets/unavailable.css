@@ -1,0 +1,13 @@
+/* Shown when there is no content, so also no theme */
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  background: #fff;
+  color: #17242e;
+  font: 1.125rem/1.6 system-ui, sans-serif;
+  text-align: center;
+}
