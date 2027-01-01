@@ -70,7 +70,6 @@ class ContentfulContentSourceTest {
         var loaded = ContentMapper.map(new ContentfulContentSource(properties()).load());
         var bundled = new FolderContentSource(FOLDER).load();
 
-        assertThat(loaded.settings()).isEqualTo(bundled.settings());
         assertThat(loaded.contact()).isEqualTo(bundled.contact());
         assertThat(loaded).usingRecursiveComparison()
                 .ignoringFieldsMatchingRegexes(".*[uU]rl")
@@ -78,6 +77,7 @@ class ContentfulContentSourceTest {
                 .isEqualTo(bundled);
         assertThat(loaded.projects().getFirst().cover().thumbnailUrl())
                 .startsWith("https://photos/ImpGazD/img6.jpg?").contains("w=800", "fm=webp");
+        assertThat(loaded.settings().icon().url()).contains("icon.png?", "w=512", "fm=png");
     }
 
     @Test
@@ -104,6 +104,7 @@ class ContentfulContentSourceTest {
         after.refresh();
 
         assertThat(after.settings()).isEqualTo(before.settings());
+        assertThat(after.settings().icon().url()).startsWith(PhotoCache.URL).endsWith(".png");
         assertThat(after.pages()).containsExactlyInAnyOrderElementsOf(before.pages());
         assertThat(after.projects()).isEqualTo(before.projects());
         assertThat(after.contact()).isEqualTo(before.contact());
@@ -179,6 +180,13 @@ class ContentfulContentSourceTest {
         for (var url : List.of("http://images.ctfassets.net/x", "https://localhost/x", "https://ctfassets.net.example.com/x")) {
             assertThatThrownBy(() -> downloader.download(url)).hasMessageContaining("Not an image address");
         }
+    }
+
+    @Test
+    void worksWithoutIcon() {
+        ((ObjectNode) entry("settings").get("fields")).remove("icon");
+
+        assertThat(service().settings().icon()).isNull();
     }
 
     private static List<String> photoUrls(ContentService service) {

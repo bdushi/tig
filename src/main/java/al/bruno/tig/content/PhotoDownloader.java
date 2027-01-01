@@ -7,7 +7,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse.BodyHandlers;
 import java.time.Duration;
 
-/** Downloads WebP images from Contentful's image servers. */
+/** Downloads WebP and PNG images from Contentful's image servers. */
 class PhotoDownloader {
     private static final int MAX_BYTES = 20 * 1024 * 1024;
 
@@ -23,7 +23,7 @@ class PhotoDownloader {
         var response = client.send(request, BodyHandlers.ofInputStream());
         try (var body = response.body()) {
             var type = response.headers().firstValue("Content-Type").orElse("");
-            if (response.statusCode() != 200 || !type.startsWith("image/webp")) {
+            if (response.statusCode() != 200 || !type.matches("image/(webp|png).*")) {
                 throw new IOException("Unexpected answer %d %s: %s".formatted(response.statusCode(), type, url));
             }
             var image = body.readNBytes(MAX_BYTES + 1);

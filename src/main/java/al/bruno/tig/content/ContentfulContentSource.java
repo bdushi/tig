@@ -8,6 +8,7 @@ import com.contentful.java.cda.image.ImageOption;
 import java.util.HashMap;
 import java.util.List;
 
+import static com.contentful.java.cda.image.ImageOption.Format.png;
 import static com.contentful.java.cda.image.ImageOption.Format.webp;
 
 /** Reads the published entries from Contentful. */
@@ -35,7 +36,8 @@ final class ContentfulContentSource {
 
     private static Entry entry(CDAEntry source) {
         var fields = new HashMap<String, Object>();
-        source.rawFields().keySet().forEach(name -> fields.put(name, value(source.getField(name))));
+        source.rawFields().keySet().forEach(name -> fields.put(name, source.getField(name) instanceof CDAAsset asset
+                && name.equals("icon") ? icon(asset) : value(source.getField(name))));
         return new Entry(source.id(), source.contentType().id(), fields);
     }
 
@@ -49,12 +51,20 @@ final class ContentfulContentSource {
     }
 
     private static Photo photo(CDAAsset asset) {
-        var title = asset.title();
-        return new Photo(resized(asset, 2000), resized(asset, 800), title == null ? "" : title);
+        return new Photo(resized(asset, 2000, webp), resized(asset, 800, webp), title(asset));
     }
 
-    private static String resized(CDAAsset asset, int width) {
+    private static String title(CDAAsset asset) {
+        return asset.title() == null ? "" : asset.title();
+    }
+
+    /** PNG, because not every browser and phone accepts WebP icons. */
+    private static Photo icon(CDAAsset asset) {
+        return new Photo(resized(asset, 512, png), resized(asset, 180, png), title(asset));
+    }
+
+    private static String resized(CDAAsset asset, int width, ImageOption.Format format) {
         return asset.urlForImageWith(
-                ImageOption.https(), ImageOption.widthOf(width), ImageOption.formatOf(webp));
+                ImageOption.https(), ImageOption.widthOf(width), ImageOption.formatOf(format));
     }
 }

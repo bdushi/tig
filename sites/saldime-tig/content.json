@@ -195,7 +195,7 @@
       },
       "name": "Site settings",
       "displayField": "siteName",
-      "description": "One entry: name, theme and menu of the site",
+      "description": "One entry: name, icon, theme and menu of the site",
       "fields": [
         {
           "id": "siteName",
@@ -216,6 +216,23 @@
           "disabled": false,
           "omitted": false,
           "validations": []
+        },
+        {
+          "id": "icon",
+          "name": "Icon",
+          "type": "Link",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false,
+          "validations": [
+            {
+              "linkMimetypeGroup": [
+                "image"
+              ]
+            }
+          ],
+          "linkType": "Asset"
         },
         {
           "id": "theme",
@@ -1314,6 +1331,25 @@
           }
         }
       }
+    },
+    {
+      "sys": {
+        "id": "icon",
+        "type": "Asset",
+        "publishedVersion": 1
+      },
+      "fields": {
+        "title": {
+          "en-US": "Ikona e faqes"
+        },
+        "file": {
+          "en-US": {
+            "url": "//photos/icon.png",
+            "fileName": "icon.png",
+            "contentType": "image/png"
+          }
+        }
+      }
     }
   ],
   "entries": [
@@ -1542,6 +1578,15 @@
               }
             }
           ]
+        },
+        "icon": {
+          "en-US": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Asset",
+              "id": "icon"
+            }
+          }
         }
       }
     },
