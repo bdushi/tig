@@ -96,9 +96,17 @@ html {
 }
 
 .site-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   font-size: 1.25rem;
   font-weight: 700;
   font-stretch: 115%;
+}
+
+.site-header .brand img {
+  width: 2rem;
+  height: 2rem;
 }
 
 .site-header nav a {
@@ -690,6 +698,25 @@ html {
 }
 
 @media (max-width: 800px) {
+  /* Keep the name and the menu on one line on phones */
+  .site-header {
+    column-gap: 0.75rem;
+  }
+
+  .site-header nav {
+    gap: 0.75rem;
+  }
+
+  .site-header .brand {
+    gap: 0.4rem;
+    font-size: 1.1rem;
+  }
+
+  .site-header .brand img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
   .hero,
   .weld,
   .contact {

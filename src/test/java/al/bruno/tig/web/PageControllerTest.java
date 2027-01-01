@@ -194,6 +194,7 @@ class PageControllerTest {
         mvc.perform(get("/theme-old.css")).andExpect(header().string("Cache-Control", "no-store"));
         mvc.perform(get(styles)).andExpect(status().isOk());
         assertThat(html).contains("rel=\"icon\" type=\"image/png\" sizes=\"512x512\" href=\"/photos/icon.png\"");
+        assertThat(html).contains("<img alt=\"\" src=\"/photos/icon.png\">");
         mvc.perform(get("/photos/icon.png")).andExpect(status().isOk());
         mvc.perform(get("/sitemap.xml")).andExpect(content().string(containsString("<loc>http://localhost/punet/hidrocentralet-kukes</loc>")));
         mvc.perform(get("/robots.txt")).andExpect(content().string(containsString("Sitemap: http://localhost/sitemap.xml")));

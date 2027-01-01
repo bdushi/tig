@@ -24,7 +24,10 @@
 </head>
 <body class="site">
   <header class="site-header">
-    <a class="brand" href="/" th:text="${settings.siteName}">Site name</a>
+    <a class="brand" href="/">
+      <img alt="" th:if="${settings.icon != null}" th:src="${settings.icon.thumbnailUrl}">
+      <span th:text="${settings.siteName}">Site name</span>
+    </a>
     <nav aria-label="Menuja kryesore">
       <a th:each="link : ${settings.menu}" th:href="${link.url}" th:text="${link.label}"
          th:attr="aria-current=${path == null or !link.isCurrent(path) ? null : (link.url == path ? 'page' : 'true')}">Link</a>
