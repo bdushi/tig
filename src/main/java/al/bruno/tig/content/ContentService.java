@@ -49,8 +49,12 @@ public class ContentService {
         return content.settings();
     }
 
+    public List<Page> pages() {
+        return content.pages();
+    }
+
     public Optional<Page> page(String path) {
-        return content.pages().stream().filter(page -> page.path().equals(path)).findFirst();
+        return pages().stream().filter(page -> page.path().equals(path)).findFirst();
     }
 
     public ContactInfo contact() {
@@ -61,7 +65,7 @@ public class ContentService {
         return content.projects();
     }
 
-    public Optional<Project> project(String slug) {
-        return projects().stream().filter(project -> project.slug().equals(slug)).findFirst();
+    public Optional<Project> project(String path) {
+        return projects().stream().filter(project -> project.path().equals(path)).findFirst();
     }
 }

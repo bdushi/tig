@@ -6,11 +6,8 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-# The following files are automatically generated/updated
-node_modules/
-src/main/frontend/generated/
-.npmrc
-vite.generated.ts
+# macOS
+.DS_Store
 
 # Eclipse and STS
 .apt_generated

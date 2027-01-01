@@ -1,6 +1,6 @@
 # Saldime Tig
 
-Website of the welding group Saldime Tig, built with Vaadin Flow, Spring Boot and Contentful.
+Website of the welding group Saldime Tig, built with Spring Boot, Thymeleaf and Contentful.
 
 ## Run it
 
@@ -43,7 +43,7 @@ The site is built entirely from these entries, no code changes needed:
 | `contactInfo`  | Phone numbers, email and address (one entry)                                      |
 
 To add a page, create a `page` with its sections, then a `link` to its path, and add that link to the menu in
-`siteSettings`. Labels inside the contact form and photo viewer are part of the code.
+`siteSettings`. Labels inside the contact form and photo viewer are part of the templates.
 
 ## Contact form
 
@@ -51,10 +51,25 @@ Messages are emailed to the address in `contactInfo`. Fill in the `spring.mail` 
 that supports STARTTLS. For Gmail, use an app password. If the sender address differs from the account name, also set
 `CONTACT_MAIL_FROM`.
 
+One visitor can send five messages in ten minutes. Behind a reverse proxy, make sure it passes the visitor's address in
+`X-Forwarded-For` and `X-Forwarded-Proto`; otherwise all visitors share that limit.
+
+## Code
+
+| Location                         | Content                                                        |
+|----------------------------------|----------------------------------------------------------------|
+| `content`                        | Loads the content from Contentful or `content.json`            |
+| `web`                            | Chooses the page for an address and receives the contact form  |
+| `contact`                        | Checks and emails contact messages                             |
+| `resources/templates`            | The HTML, with one file per section type in `sections`         |
+| `resources/static/assets`        | Styles, font, icon and script; there is no frontend build      |
+| `resources/content.json`         | Content for the import, and shown when Contentful is not used  |
+| `resources/static/photos`        | The photos that belong to `content.json`                       |
+
 ## Tests and production build
 
 ```sh
 ./gradlew test
-./gradlew bootJar -Pvaadin.productionMode
+./gradlew bootJar
 java -jar build/libs/tig.jar
 ```

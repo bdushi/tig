@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html(~{::main}, null)}">
+<body>
+<main>
+  <th:block th:each="view : ${views}" th:with="section=${view.section}">
+    <section th:replace="~{${view.template} :: section}"></section>
+  </th:block>
+</main>
+</body>
+</html>

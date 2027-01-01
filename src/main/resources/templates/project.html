@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html(~{::main}, null)}">
+<body>
+<main>
+  <div class="section">
+    <div class="project-heading">
+      <span th:replace="~{fragments :: category(${project.category})}"></span>
+      <h1 th:text="${project.name}">Project</h1>
+    </div>
+    <!-- site.js opens the photos in the dialog below; without it these are normal links -->
+    <div class="gallery">
+      <a th:each="photo, item : ${project.photos}" th:href="${photo.url}" th:aria-label="|Zmadho: ${photo.alt}|">
+        <!-- The first photo is shown large, so it needs the full-size file -->
+        <img th:src="${item.first ? photo.url : photo.thumbnailUrl}" th:alt="${photo.alt}"
+             th:attr="loading=${item.first ? null : 'lazy'}">
+      </a>
+    </div>
+    <dialog class="photo-dialog" aria-label="Fotot e punës">
+      <img alt="">
+      <div class="photo-controls">
+        <button type="button" data-step="-1" aria-label="Fotoja e mëparshme">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
+        </button>
+        <span aria-live="polite"><span data-number>1</span> nga <span th:text="${project.photos.size()}">1</span></span>
+        <button type="button" data-step="1" aria-label="Fotoja tjetër">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+        </button>
+        <button type="button" data-close aria-label="Mbyll">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
+        </button>
+      </div>
+    </dialog>
+    <a class="next-project" th:href="@{${next.path()}}">
+      <span>Puna tjetër</span>
+      <span class="next-name" th:text="${next.name}">Project</span>
+    </a>
+  </div>
+</main>
+</body>
+</html>

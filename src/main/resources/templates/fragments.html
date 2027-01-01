@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- The title of a section: h1 for the first section of a page, otherwise h2 -->
+<th:block th:fragment="heading">
+  <h1 th:if="${view.first}" th:text="${section.title}">Title</h1>
+  <h2 th:unless="${view.first}" th:text="${section.title}">Title</h2>
+</th:block>
+
+<!-- Category name with a length of pipe in the category's colour -->
+<span th:fragment="category(category)" class="category"
+      th:style="|--pipe: ${category.color}|" th:text="${category.name}">Category</span>
+
+<div th:fragment="contactDetails" class="contact-details">
+  <a class="phone" th:each="phone : ${contact.phoneLinks()}" th:href="${phone.url}" th:text="${phone.label}">Phone</a>
+  <a th:href="|mailto:${contact.email}|" th:text="${contact.email}">Email</a>
+  <span th:unless="${#strings.isEmpty(contact.address)}" th:text="${contact.address}">Address</span>
+</div>
+
+</body>
+</html>

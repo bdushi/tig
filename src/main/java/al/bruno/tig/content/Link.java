@@ -8,7 +8,8 @@ public record Link(String label, String url) {
         }
     }
 
-    public boolean isPage() {
-        return url.startsWith("/") && !url.startsWith("//");
+    /** Whether this leads to the page at {@code path} or, except for the home page, to a page above it. */
+    public boolean isCurrent(String path) {
+        return path.equals(url) || (!url.equals("/") && path.startsWith(url + "/"));
     }
 }
