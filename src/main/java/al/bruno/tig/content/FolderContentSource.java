@@ -3,35 +3,30 @@ package al.bruno.tig.content;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.StreamSupport;
 
 /**
- * Reads content.json, the file that is also imported into Contentful.
- * Shown until Contentful is configured, or when it cannot be reached at startup.
+ * Reads a folder with content.json and its photos, in the format that is imported into Contentful.
+ * Shown when Contentful is not configured.
  */
-final class BundledContentSource {
+final class FolderContentSource {
     private static final String LOCALE = "en-US";
 
     private final Map<String, JsonNode> entries = new HashMap<>();
     private final Map<String, JsonNode> assets = new HashMap<>();
 
-    private BundledContentSource(JsonNode content) {
+    FolderContentSource(Path folder) {
+        var content = new JsonMapper().readTree(folder.resolve("content.json"));
         content.get("entries").forEach(entry -> entries.put(id(entry), entry));
         content.get("assets").forEach(asset -> assets.put(id(asset), asset));
     }
 
-    static SiteContent load() {
-        try (var json = BundledContentSource.class.getResourceAsStream("/content.json")) {
-            var source = new BundledContentSource(new JsonMapper().readTree(json));
-            return ContentMapper.map(source.entries.values().stream().map(source::entry).toList());
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
+    SiteContent load() {
+        return ContentMapper.map(entries.values().stream().map(this::entry).toList());
     }
 
     private Entry entry(JsonNode source) {
@@ -59,7 +54,7 @@ final class BundledContentSource {
         return StreamSupport.stream(values.spliterator(), false).map(this::value).toList();
     }
 
-    /** The files are in static/photos, each with an 800px wide copy. */
+    /** The files are in the photos folder, each with an 800px wide copy. */
     private static Photo photo(JsonNode asset) {
         var fields = asset.get("fields");
         var url = fields.get("file").get(LOCALE).get("url").asString().substring(1);

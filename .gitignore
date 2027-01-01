@@ -37,6 +37,9 @@ out/
 # VS Code
 .vscode/
 
+# Content and photos saved from Contentful
+/content-cache/
+
 # Tokens and passwords
 .env
 contentful-import-error-log-*.json

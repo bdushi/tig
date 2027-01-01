@@ -2,12 +2,15 @@ package al.bruno.tig.content;
 
 import org.junit.jupiter.api.Test;
 
+import java.nio.file.Path;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class BundledContentSourceTest {
-    private final SiteContent content = BundledContentSource.load();
+class FolderContentSourceTest {
+    private static final Path FOLDER = Path.of("sites/saldime-tig");
+
+    private final SiteContent content = new FolderContentSource(FOLDER).load();
 
     @Test
     void everyPhotoExists() {
@@ -15,7 +18,7 @@ class BundledContentSourceTest {
                 .flatMap(project -> project.photos().stream())
                 .flatMap(photo -> Stream.of(photo.url(), photo.thumbnailUrl())))
                 .hasSize(2 * 27)
-                .allSatisfy(url -> assertThat(getClass().getResource("/static" + url)).isNotNull());
+                .allSatisfy(url -> assertThat(FOLDER.resolve(url.substring(1))).exists());
     }
 
     @Test

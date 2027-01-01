@@ -10,8 +10,8 @@ Requires JDK 21 or newer to start Gradle; the code is compiled with JDK 21.
 ./gradlew bootRun
 ```
 
-Open http://localhost:8080. Without further setup the site shows the bundled content
-in `src/main/resources/content.json`, and the contact form reports that the message could not be sent.
+Open http://localhost:8080. Without further setup the site shows the content
+in `sites/saldime-tig`, and the contact form reports that the message could not be sent.
 
 ## Content from Contentful
 
@@ -24,8 +24,12 @@ in `src/main/resources/content.json`, and the contact form reports that the mess
 The management token can change everything in the space and is only needed for the import. Remove it from `.env`
 and revoke it afterwards; never put it on the server.
 
-Published changes appear within five minutes (`contentful.refresh-interval`). If Contentful cannot be
-reached, the site keeps showing the last content it loaded.
+Published changes appear within five minutes (`contentful.refresh-interval`).
+
+The site saves the latest content and all photos in the folder `content-cache` and shows the photos from there. If
+Contentful cannot be reached, the site keeps working with them, also after a restart. New photos are saved
+automatically, and photos that are no longer used are deleted after a week. Only a new server with an empty folder
+needs Contentful to start; until then visitors see a short message.
 
 ### What you can change
 
@@ -58,13 +62,12 @@ One visitor can send five messages in ten minutes. Behind a reverse proxy, make 
 
 | Location                         | Content                                                        |
 |----------------------------------|----------------------------------------------------------------|
-| `content`                        | Loads the content from Contentful or `content.json`            |
+| `content`                        | Loads the content from Contentful or a folder, and saves it    |
 | `web`                            | Chooses the page for an address and receives the contact form  |
 | `contact`                        | Checks and emails contact messages                             |
 | `resources/templates`            | The HTML, with one file per section type in `sections`         |
 | `resources/static/assets`        | Styles, font, icon and script; there is no frontend build      |
-| `resources/content.json`         | Content for the import, and shown when Contentful is not used  |
-| `resources/static/photos`        | The photos that belong to `content.json`                       |
+| `sites/saldime-tig`              | Content and photos for the import, shown without Contentful    |
 
 ## Tests and production build
 
@@ -80,14 +83,17 @@ Every pull request runs the tests, builds the container image and starts it. Cha
 ## Deploy
 
 ```sh
-docker run --publish 8080:8080 --env-file settings.env ghcr.io/bdushi/tig:latest
+docker run --publish 8080:8080 --env-file settings.env --volume tig-content:/app/content-cache ghcr.io/bdushi/tig:latest
 ```
 
-All settings are optional; without them the site shows the bundled content.
+The volume keeps the saved content and photos between deployments. The site needs either the two Contentful settings or
+`CONTENT_LOCATION`; the others are optional.
 
 | Variable                                       | Meaning                                                  |
 |------------------------------------------------|----------------------------------------------------------|
 | `CONTENTFUL_SPACE_ID`, `CONTENTFUL_DELIVERY_TOKEN` | Read the content from this Contentful space          |
+| `CONTENT_LOCATION`                             | Folder with `content.json` and `photos`, instead of Contentful |
+| `CONTENT_CACHE_DIRECTORY`                      | Folder for the saved content and photos                  |
 | `CONTENTFUL_ENVIRONMENT`                       | Contentful environment, `master` by default              |
 | `SPRING_MAIL_HOST`, `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD` | Mail server for the contact form     |
 | `SPRING_MAIL_PORT`                             | Port of the mail server, 587 by default                  |

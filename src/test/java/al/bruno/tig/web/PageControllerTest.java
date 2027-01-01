@@ -39,7 +39,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/** Uses the bundled content, never the Contentful space or mail server from .env. */
+/** Uses the content in sites/saldime-tig, never the Contentful space or mail server from .env. */
 @WebMvcTest(properties = {"contentful.space-id=", "contentful.delivery-token="})
 @Import(ContentService.class)
 class PageControllerTest {
@@ -166,6 +166,19 @@ class PageControllerTest {
     private static MockHttpServletRequestBuilder message(String replyTo) {
         return post("/kontakt").param("lastName", "Hoxha").param("replyTo", replyTo)
                 .param("subject", "Ofertë").param("message", "Përshëndetje").param("firstName", "Ana");
+    }
+
+    @Test
+    void asksToComeBackWhenThereIsNoContent() throws Exception {
+        when(contentService.isAvailable()).thenReturn(false);
+
+        for (var path : List.of("/", "/punet", "/nuk-ekziston", "/sitemap.xml")) {
+            mvc.perform(get(path))
+                    .andExpect(status().isServiceUnavailable())
+                    .andExpect(header().string("Retry-After", "60"))
+                    .andExpect(content().string(containsString("Kthehemi së shpejti")));
+        }
+        mvc.perform(get("/assets/unavailable.css")).andExpect(status().isOk());
     }
 
     @Test
