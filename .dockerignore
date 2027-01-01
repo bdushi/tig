@@ -1,0 +1,7 @@
+# Only what the build needs; keeps .env with its passwords out of the image
+*
+!gradlew
+!gradle
+!build.gradle
+!settings.gradle
+!src
